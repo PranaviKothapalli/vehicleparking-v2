@@ -72,15 +72,21 @@ export default {
     }
 
     const deleteLot = async (id) => {
-      const token = localStorage.getItem('token')
-      const confirmDelete = confirm('Are you sure you want to delete this lot?')
-      if (!confirmDelete) return
+    const token = localStorage.getItem('token')
+    const confirmDelete = confirm('Are you sure you want to delete this lot?')
+    if (!confirmDelete) return
 
+    try {
       await axios.delete(`http://localhost:5000/lot/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       fetchLots()
+    } catch (err) {
+      const message =
+        err.response?.data?.message || 'Failed to delete lot. Please try again.'
+      alert(message)
     }
+  }
 
     const goToSpotDetails = (spotId) => {
       router.push({ name: 'spotdetails', params: { id: spotId } })

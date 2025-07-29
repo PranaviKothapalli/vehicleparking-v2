@@ -1,6 +1,13 @@
 <template>
   <div class="container">
-    <h2 class="text-center">All Reservations</h2>
+    <div class="header-row">
+      <h2 class="text-center">All Reservations</h2>
+      <div class="navbar">
+        <a href="/">Home</a>
+        <span>|</span>
+        <a href="/admindashboard">Dashboard</a>
+      </div>
+    </div>
 
     <table v-if="reservations.length" class="admin-table">
       <thead>

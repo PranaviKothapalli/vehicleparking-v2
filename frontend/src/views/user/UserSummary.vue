@@ -1,6 +1,13 @@
 <template>
   <div class="container mt-5">
-    <h2 class="text-center mb-4">My Parking Summary</h2>
+    <div class="header-row">
+      <h2 class="text-center mb-4">My Parking Summary</h2>
+      <div class="navbar">
+        <a href="/">Home</a>
+        <span>|</span>
+        <a href="/userdashboard">Dashboard</a>
+      </div>
+    </div>
 
     <div v-if="summary">
       <div class="row justify-content-center">

@@ -285,6 +285,14 @@ class parkinglot(Resource):
         lot = Parkinglot.query.get(lot_id)
         if not lot:
             return {'message': 'Lot not found'}, 404
+
+        # Step 1: Check if any spot in this lot has an active reservation
+        for spot in lot.spots:
+            reserved = Reservedspot.query.filter_by(spot_id=spot.id, active=True).first()
+            if reserved:
+                return {'message': 'Cannot delete lot. One or more spots are reserved.'}, 400
+
+        # Step 2: Delete all spots and then the lot
         Parkingspot.query.filter_by(lot_id=lot_id).delete()
         db.session.delete(lot)
         db.session.commit()

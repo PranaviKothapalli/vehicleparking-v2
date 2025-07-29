@@ -10,7 +10,7 @@ from jinja2 import Template
 @celery.on_after_finalize.connect
 def set_up_daily_alert(sender, **kwargs):
     sender.add_periodic_task(
-        crontab(minute='*'),  # Run every minute for debugging
+        crontab(hour=16, minute=11),  # Run every minute for debugging
         send_daily_alert.s(),
         name="send_daily_alert"
     )
@@ -61,7 +61,7 @@ def send_monthly_mail():
             message=email_content
         )
         return "Monthly summary has been sent to the admin!"
-
+ 
 @celery.task
 def export_parking_data(lot_id):
     with flask_app.app_context():
