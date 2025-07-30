@@ -1,21 +1,18 @@
+# backend/celery.py
 from celery import Celery
-from app import app
 
-def make_celery(app):
+def make_celery(flask_app):
     celery = Celery(
-        app.import_name,
-        broker=app.config["CELERY_BROKER_URL"],
-        backend=app.config["CELERY_RESULT_BACKEND"]
+        flask_app.import_name,
+        broker=flask_app.config["CELERY_BROKER_URL"],
+        backend=flask_app.config["CELERY_RESULT_BACKEND"]
     )
-    celery.conf.update(app.config)
+    celery.conf.update(flask_app.config)
 
-    # Enables using Flask app context in Celery tasks
     class ContextTask(celery.Task):
-        def _call_(self, *args, **kwargs):
-            with app.app_context():
+        def __call__(self, *args, **kwargs):
+            with flask_app.app_context():
                 return self.run(*args, **kwargs)
 
     celery.Task = ContextTask
     return celery
-
-celery = make_celery(app)

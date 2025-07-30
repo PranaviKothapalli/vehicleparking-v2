@@ -69,6 +69,7 @@ export default {
       return new Date(dt).toLocaleString()
     }
 
+
     onMounted(() => {
       fetchReservations()
     })

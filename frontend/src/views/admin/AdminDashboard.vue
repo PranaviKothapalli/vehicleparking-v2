@@ -9,7 +9,7 @@
         <span class="separator">|</span>
         <router-link to="/admin/summary">Summary</router-link>
         <span class="separator">|</span>
-        <router-link to="/login">Logout</router-link>
+        <span class="logout-link" @click="logout">Logout</span>
       </div>
     </div>
 
@@ -32,6 +32,7 @@ const goTo = (path) => {
 
 const logout = () => {
   localStorage.removeItem('token')
+  router.push('/login')  // Redirect to login after clearing token
 }
 
 const goToManageUsers = () => {
@@ -65,7 +66,10 @@ const goToManageUsers = () => {
   gap: 0.05rem;
   font-size: 0.95rem;
 }
-
+.logout-link {
+  cursor: pointer;
+  color: #42b983;
+}
 .separator {
   color: #7146ff;
 }

@@ -3,7 +3,8 @@ from flask import Flask, render_template, request
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from flask_restful import Resource, Api
-# from flask_caching import Cache  # Add this if you're using caching
+#from flask_caching import Cache
+
 
 from backend.models import db, User, Parkinglot, Parkingspot, Reservedspot
 from backend.controllers import (
@@ -15,6 +16,7 @@ instance_path = os.path.join(os.path.dirname(__file__), 'instance')
 app = Flask(__name__, instance_path=instance_path)
 api = Api(app)
 CORS(app, origins=["http://localhost:5173"], supports_credentials=True)
+
 
 # JWT Configuration
 app.config["JWT_SECRET_KEY"] = "super-secret"
@@ -29,13 +31,17 @@ db.init_app(app)
 app.config["CELERY_BROKER_URL"] = "redis://localhost:6379/1"
 app.config["CELERY_RESULT_BACKEND"] = "redis://localhost:6379/2"
 
+
+
 # Cache Configuration (using Redis)
 app.config["CACHE_TYPE"] = "RedisCache"
 app.config["CACHE_REDIS_HOST"] = "localhost"
 app.config["CACHE_REDIS_PORT"] = 6379
 
+
 # Initialize Cache if you're using it
-# cache = Cache(app)
+#cache = Cache(app)
+
 
 # REST API Endpoints
 api.add_resource(User_register, '/register')

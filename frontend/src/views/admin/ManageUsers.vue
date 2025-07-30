@@ -3,7 +3,7 @@
     <div class="header-row">
       <h2>Registered Users</h2>
       <div class="navbar">
-        <a href="/">Home</a>
+        <span class="logout-link" @click="logout">Logout</span>
         <span>|</span>
         <a href="/admindashboard">Dashboard</a>
       </div>
@@ -39,6 +39,7 @@
 <script>
 import axios from 'axios'
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 
 export default {
   name: 'ManageUsers',
@@ -46,6 +47,7 @@ export default {
     const users = ref([])
     const loading = ref(true)
     const error = ref('')
+    const router = useRouter()  // ✅ Add this line
 
     const fetchUsers = async () => {
       const token = localStorage.getItem('token')
@@ -62,8 +64,13 @@ export default {
       }
     }
 
+    const logout = () => {
+      localStorage.removeItem('token')
+      router.push('/login')  // ✅ Now this works
+    }
+
     onMounted(fetchUsers)
-    return { users, loading, error }
+    return { users, loading, error, logout }  // ✅ Make sure logout is returned
   }
 }
 </script>
@@ -84,6 +91,9 @@ export default {
 
 .navbar a:hover {
   text-decoration: underline;
+}
+.logout-link {
+  cursor: pointer;
 }
 
 .user-table {

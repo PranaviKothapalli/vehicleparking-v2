@@ -1,10 +1,22 @@
 from backend.models import db, User, Parkinglot, Parkingspot, Reservedspot
 from flask import request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity, create_access_token
+from flask_jwt_extended import jwt_required, get_jwt_identity, create_access_token, current_user
 from flask_restful import Resource
 from datetime import datetime
 from math import ceil
+from functools import wraps
 
+
+def role_required(required_role):
+    def wrapper(fn):
+        @wraps(fn)
+        @jwt_required()
+        def decorator(*args, **kwargs):
+            if current_user.role != required_role:
+                return jsonify(msg="Access denied: insufficient role"), 403
+            return fn(*args, **kwargs)
+        return decorator
+    return wrapper
 # ---------- AUTHENTICATION ----------
 class User_register(Resource):
     def post(self):

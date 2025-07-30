@@ -31,7 +31,7 @@
     </div>
 
     <div class="reservation-history mt-5">
-      <h3>Your Bookings</h3>
+
       <table class="user-table" v-if="reservations.length">
         <thead>
           <tr>
@@ -188,11 +188,13 @@ export default {
       goToBookingPage,
       confirmRelease,
       formatDate,
-      calculateDuration
+      calculateDuration,
+      triggerExport
     }
   }
 }
 </script>
+
 
 <style scoped>
 .container {

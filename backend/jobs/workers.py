@@ -1,6 +1,7 @@
 from celery import Celery
 from backend.app import app as flask_app
 
+
 # Configure Celery with Redis broker (use port 6379 for consistency)
 celery = Celery(
     "Application Tasks",
